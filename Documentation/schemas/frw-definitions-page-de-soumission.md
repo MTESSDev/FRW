@@ -1,4 +1,4 @@
-# Page de soumission Schema
+# Schéma de Page de soumission
 
 ```txt
 https://example.com/schemas/custom#/definitions/Soumission
@@ -6,19 +6,19 @@ https://example.com/schemas/custom#/definitions/Soumission
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                   |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :--------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Forbidden             | none                | [FRW.form.schema.json\*](../out/FRW.form.schema.json "open original schema") |
+| Abstrait            | Extensible | Statut         | Identifiable | Propriétés personnalisées | Propriétés Additionnelles | Limites d'accès | Défini dans                                                                        |
+| :------------------ | :--------- | :------------- | :----------- | :------------------------ | :------------------------ | :-------------- | :--------------------------------------------------------------------------------- |
+| Peut être instancié | Non        | Unknown status | Non          | Interdit                  | Interdit                  | aucun           | [FRW.form.schema.json\*](../out/FRW.form.schema.json "ouvrir le schéma d'origine") |
 
-## Soumission Type
+## Type de Soumission
 
 `object` ([Page de soumission](frw-definitions-page-de-soumission.md))
 
-# Soumission Properties
+# Propriétés de Soumission
 
-| Property                                      | Type     | Required | Nullable       | Defined by                                                                                                                                     |
-| :-------------------------------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| [texteBoutonSoumettre](#texteboutonsoumettre) | `object` | Optional | cannot be null | [Untitled schema](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Soumission/properties/texteBoutonSoumettre") |
+| Propriété                                     | Type     | Obligatoire | Nullable         | Défini par                                                                                                                                     |
+| :-------------------------------------------- | :------- | :---------- | :--------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| [texteBoutonSoumettre](#texteboutonsoumettre) | `object` | Optionnel   | ne peut être nul | [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Soumission/properties/texteBoutonSoumettre") |
 
 ## texteBoutonSoumettre
 
@@ -26,25 +26,24 @@ Multilingue
 
 `texteBoutonSoumettre`
 
-*   is optional
+*   est optionnel
 
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
-*   cannot be null
+*   ne peut être nul
 
-*   defined in: [Untitled schema](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Soumission/properties/texteBoutonSoumettre")
+*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Soumission/properties/texteBoutonSoumettre")
 
-### texteBoutonSoumettre Type
+### Type de texteBoutonSoumettre
 
 `object` ([Translation](frw-definitions-translation.md))
 
-### texteBoutonSoumettre Default Value
+### Valeur par défaut de texteBoutonSoumettre
 
-The default value is:
+La valeur par défaut est:
 
-```json
-{
-  "fr": "",
-  "en": ""
-}
+```yaml
+fr: ''
+en: ''
+
 ```

@@ -1,4 +1,4 @@
-# Translation Schema
+# Schéma de Translation
 
 ```txt
 https://example.com/schemas/custom#/definitions/Tooltip
@@ -6,32 +6,31 @@ https://example.com/schemas/custom#/definitions/Tooltip
 
 
 
-| Abstract            | Extensible | Status         | Identifiable | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                   |
-| :------------------ | :--------- | :------------- | :----------- | :---------------- | :-------------------- | :------------------ | :--------------------------------------------------------------------------- |
-| Can be instantiated | No         | Unknown status | No           | Forbidden         | Allowed               | none                | [FRW.form.schema.json\*](../out/FRW.form.schema.json "open original schema") |
+| Abstrait            | Extensible | Statut         | Identifiable | Propriétés personnalisées | Propriétés Additionnelles | Limites d'accès | Défini dans                                                                        |
+| :------------------ | :--------- | :------------- | :----------- | :------------------------ | :------------------------ | :-------------- | :--------------------------------------------------------------------------------- |
+| Peut être instancié | Non        | Unknown status | Non          | Interdit                  | Autorisé                  | aucun           | [FRW.form.schema.json\*](../out/FRW.form.schema.json "ouvrir le schéma d'origine") |
 
-## Tooltip Type
+## Type de Tooltip
 
 `object` ([Translation](frw-definitions-translation-1.md))
 
-## Tooltip Default Value
+## Valeur par défaut de Tooltip
 
-The default value is:
+La valeur par défaut est:
 
-```json
-{
-  "fr": "",
-  "en": ""
-}
+```yaml
+fr: ''
+en: ''
+
 ```
 
-# Tooltip Properties
+# Propriétés de Tooltip
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                                   |
-| :-------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------- |
-| [title](#title)       | `object` | Optional | cannot be null | [Untitled schema](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/title") |
-| [text](#text)         | `object` | Required | cannot be null | [Untitled schema](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/text")  |
-| Additional Properties | Any      | Optional | can be null    |                                                                                                                              |
+| Propriété                 | Type     | Obligatoire | Nullable         | Défini par                                                                                                                   |
+| :------------------------ | :------- | :---------- | :--------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| [title](#title)           | `object` | Optionnel   | ne peut être nul | [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/title") |
+| [text](#text)             | `object` | Obligatoire | ne peut être nul | [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/text")  |
+| Propriétés Additionnelles | Any      | Optionnel   | can be null      |                                                                                                                              |
 
 ## title
 
@@ -39,27 +38,26 @@ Multilingue
 
 `title`
 
-*   is optional
+*   est optionnel
 
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
-*   cannot be null
+*   ne peut être nul
 
-*   defined in: [Untitled schema](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/title")
+*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/title")
 
-### title Type
+### Type de title
 
 `object` ([Translation](frw-definitions-translation.md))
 
-### title Default Value
+### Valeur par défaut de title
 
-The default value is:
+La valeur par défaut est:
 
-```json
-{
-  "fr": "",
-  "en": ""
-}
+```yaml
+fr: ''
+en: ''
+
 ```
 
 ## text
@@ -68,29 +66,28 @@ Multilingue
 
 `text`
 
-*   is required
+*   est requis
 
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
-*   cannot be null
+*   ne peut être nul
 
-*   defined in: [Untitled schema](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/text")
+*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Tooltip/properties/text")
 
-### text Type
+### Type de text
 
 `object` ([Translation](frw-definitions-translation.md))
 
-### text Default Value
+### Valeur par défaut de text
 
-The default value is:
+La valeur par défaut est:
 
-```json
-{
-  "fr": "",
-  "en": ""
-}
+```yaml
+fr: ''
+en: ''
+
 ```
 
-## Additional Properties
+## Propriétés Additionnelles
 
-Additional properties are allowed and do not have to follow a specific schema
+D’autres propriétés sont autorisées et n’ont pas à suivre un schéma spécifique

@@ -10,10 +10,6 @@ Display component
 | :------------------ | :--------- | :------------- | :----------- | :------------------------ | :------------------------ | :-------------- | :--------------------------------------------------------------------------------- |
 | Peut être instancié | Non        | Unknown status | Non          | Interdit                  | Interdit                  | aucun           | [FRW.form.schema.json\*](../out/FRW.form.schema.json "ouvrir le schéma d'origine") |
 
-## Type de Display
-
-`object` ([Display](frw-definitions-display.md))
-
 # Propriétés de Display
 
 | Propriété                             | Type      | Obligatoire | Nullable         | Défini par                                                                                                                                                      |
@@ -42,12 +38,6 @@ Types from custom templates list.
 *   Type: `string`
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-display-properties-type.md "https://example.com/schemas/custom#/definitions/Display/properties/type")
-
-### Type de type
-
-`string`
 
 ### Exemple de type
 
@@ -98,12 +88,6 @@ accordeon
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-display-properties-classes.md "https://example.com/schemas/custom#/definitions/Display/properties/classes")
-
-### Type de classes
-
-`string`
-
 ## afficherBlocCode
 
 Indique si le bloc de code utilisé pour générer le contrôle est affiché sous ce dernier. Utile pour P700 notamment.
@@ -115,12 +99,6 @@ Indique si le bloc de code utilisé pour générer le contrôle est affiché sou
 *   Type: `boolean` ([afficherBlocCode](frw-definitions-display-properties-afficherbloccode.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-display-properties-afficherbloccode.md "https://example.com/schemas/custom#/definitions/Display/properties/afficherBlocCode")
-
-### Type de afficherBlocCode
-
-`boolean` ([afficherBlocCode](frw-definitions-display-properties-afficherbloccode.md))
 
 ## tag
 
@@ -134,12 +112,6 @@ Indique si le bloc de code utilisé pour générer le contrôle est affiché sou
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-display-properties-tag.md "https://example.com/schemas/custom#/definitions/Display/properties/tag")
-
-### Type de tag
-
-`string`
-
 ## src
 
 Multilingue
@@ -151,12 +123,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Display/properties/src")
-
-### Type de src
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de src
 
@@ -180,12 +146,6 @@ Multilingue
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Display/properties/base64")
-
-### Type de base64
-
-`object` ([Translation](frw-definitions-translation.md))
-
 ### Valeur par défaut de base64
 
 La valeur par défaut est:
@@ -207,12 +167,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Display/properties/text")
-
-### Type de text
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de text
 
@@ -236,12 +190,6 @@ Multilingue
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Display/properties/title")
-
-### Type de title
-
-`object` ([Translation](frw-definitions-translation.md))
-
 ### Valeur par défaut de title
 
 La valeur par défaut est:
@@ -264,12 +212,6 @@ en: ''
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-display-properties-additionals.md "https://example.com/schemas/custom#/definitions/Display/properties/additionals")
-
-### Type de additionals
-
-`object` ([Détails](frw-definitions-display-properties-additionals.md))
-
 ## alt
 
 Multilingue
@@ -281,12 +223,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Display/properties/alt")
-
-### Type de alt
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de alt
 
@@ -310,12 +246,6 @@ Conditionnal display on another property/form field.
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-display-properties-v-if.md "https://example.com/schemas/custom#/definitions/Display/properties/v-if")
-
-### Type de v-if
-
-`string`
-
 ## components
 
 
@@ -327,9 +257,3 @@ Conditionnal display on another property/form field.
 *   Type: an array of merged types ([Détails](frw-definitions-display-properties-components-items.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-display-properties-components.md "https://example.com/schemas/custom#/definitions/Display/properties/components")
-
-### Type de components
-
-an array of merged types ([Détails](frw-definitions-display-properties-components-items.md))

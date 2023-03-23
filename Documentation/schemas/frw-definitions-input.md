@@ -10,10 +10,6 @@ https://example.com/schemas/custom#/definitions/Input
 | :------------------ | :--------- | :------------- | :----------- | :------------------------ | :------------------------ | :-------------- | :--------------------------------------------------------------------------------- |
 | Peut être instancié | Non        | Unknown status | Non          | Interdit                  | Interdit                  | aucun           | [FRW.form.schema.json\*](../out/FRW.form.schema.json "ouvrir le schéma d'origine") |
 
-## Type de Input
-
-`object` ([Input](frw-definitions-input.md))
-
 ## Valeur par défaut de Input
 
 La valeur par défaut est:
@@ -81,12 +77,6 @@ Adds a name attribute, and when used with <FormulateForm> this is the key of the
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-name.md "https://example.com/schemas/custom#/definitions/Input/properties/name")
-
-### Type de name
-
-`string`
-
 ## type
 
 Required. The type of input element. See the input library for a full range of options.
@@ -98,12 +88,6 @@ Required. The type of input element. See the input library for a full range of o
 *   Type: `string`
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-type.md "https://example.com/schemas/custom#/definitions/Input/properties/type")
-
-### Type de type
-
-`string`
 
 ### Contraintes de type
 
@@ -166,12 +150,6 @@ text
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-value.md "https://example.com/schemas/custom#/definitions/Input/properties/value")
-
-### Type de value
-
-`string`
-
 ## limit
 
 
@@ -184,12 +162,6 @@ text
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-limit.md "https://example.com/schemas/custom#/definitions/Input/properties/limit")
-
-### Type de limit
-
-`number`
-
 ## validation-name
 
 Multilingue
@@ -201,12 +173,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/validation-name")
-
-### Type de validation-name
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de validation-name
 
@@ -230,12 +196,6 @@ en: ''
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-validationmessages.md "https://example.com/schemas/custom#/definitions/Input/properties/validation-messages")
-
-### Type de validation-messages
-
-`object` ([validation-messages (Messages de validation personnalisés)](frw-definitions-validationmessages.md))
-
 ## label
 
 Multilingue
@@ -247,12 +207,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/label")
-
-### Type de label
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de label
 
@@ -276,12 +230,6 @@ Multilingue
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/placeholder")
-
-### Type de placeholder
-
-`object` ([Translation](frw-definitions-translation.md))
-
 ### Valeur par défaut de placeholder
 
 La valeur par défaut est:
@@ -304,12 +252,6 @@ en: ''
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-inputclasses.md "https://example.com/schemas/custom#/definitions/Input/properties/inputClasses")
-
-### Type de inputClasses
-
-`string`
-
 ## inputmode
 
 Text field inputmode (html)
@@ -321,12 +263,6 @@ Text field inputmode (html)
 *   Type: `string`
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-inputmode.md "https://example.com/schemas/custom#/definitions/Input/properties/inputmode")
-
-### Type de inputmode
-
-`string`
 
 ### Contraintes de inputmode
 
@@ -348,12 +284,6 @@ Regex pattern (html)
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-pattern.md "https://example.com/schemas/custom#/definitions/Input/properties/pattern")
-
-### Type de pattern
-
-`string`
-
 ## outerClasses
 
 
@@ -366,12 +296,6 @@ Regex pattern (html)
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-outerclasses.md "https://example.com/schemas/custom#/definitions/Input/properties/outerClasses")
-
-### Type de outerClasses
-
-`string`
-
 ## help
 
 Multilingue
@@ -383,12 +307,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/help")
-
-### Type de help
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de help
 
@@ -412,12 +330,6 @@ en: ''
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-pdfbind.md "https://example.com/schemas/custom#/definitions/Input/properties/pdfBind")
-
-### Type de pdfBind
-
-`string`
-
 ## additionals
 
 
@@ -429,12 +341,6 @@ en: ''
 *   Type: `object` ([Détails](frw-definitions-input-properties-additionals.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-additionals.md "https://example.com/schemas/custom#/definitions/Input/properties/additionals")
-
-### Type de additionals
-
-`object` ([Détails](frw-definitions-input-properties-additionals.md))
 
 ## v-if
 
@@ -448,12 +354,6 @@ Conditionnal display on another property/form field.
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-v-if.md "https://example.com/schemas/custom#/definitions/Input/properties/v-if")
-
-### Type de v-if
-
-`string`
-
 ## v-else-value
 
 Valeur de remplacement lorsque le v-if n'affiche pas le champ. Supporté CÔTÉ SERVEUR UNIQUEMENT.
@@ -466,12 +366,6 @@ Valeur de remplacement lorsque le v-if n'affiche pas le champ. Supporté CÔTÉ 
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-v-else-value.md "https://example.com/schemas/custom#/definitions/Input/properties/v-else-value")
-
-### Type de v-else-value
-
-`string`
-
 ## helpPosition
 
 
@@ -483,12 +377,6 @@ Valeur de remplacement lorsque le v-if n'affiche pas le champ. Supporté CÔTÉ 
 *   Type: `string`
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-helpposition.md "https://example.com/schemas/custom#/definitions/Input/properties/helpPosition")
-
-### Type de helpPosition
-
-`string`
 
 ### Contraintes de helpPosition
 
@@ -511,12 +399,6 @@ Valeur de remplacement lorsque le v-if n'affiche pas le champ. Supporté CÔTÉ 
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-min.md "https://example.com/schemas/custom#/definitions/Input/properties/min")
-
-### Type de min
-
-l'un des éléments suivants :`string` ou `number` ([Détails](frw-definitions-input-properties-min.md))
-
 ## max
 
 
@@ -529,12 +411,6 @@ l'un des éléments suivants :`string` ou `number` ([Détails](frw-definitions-
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-max.md "https://example.com/schemas/custom#/definitions/Input/properties/max")
-
-### Type de max
-
-l'un des éléments suivants :`string` ou `number` ([Détails](frw-definitions-input-properties-max.md))
-
 ## addLabel
 
 Multilingue
@@ -546,12 +422,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/addLabel")
-
-### Type de addLabel
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de addLabel
 
@@ -575,12 +445,6 @@ Multilingue
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/removeLabel")
-
-### Type de removeLabel
-
-`object` ([Translation](frw-definitions-translation.md))
-
 ### Valeur par défaut de removeLabel
 
 La valeur par défaut est:
@@ -602,12 +466,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/instanceLabel")
-
-### Type de instanceLabel
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de instanceLabel
 
@@ -631,12 +489,6 @@ en: ''
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-translation-1.md "https://example.com/schemas/custom#/definitions/Input/properties/tooltip")
-
-### Type de tooltip
-
-`object` ([Translation](frw-definitions-translation-1.md))
-
 ### Valeur par défaut de tooltip
 
 La valeur par défaut est:
@@ -659,12 +511,6 @@ Array or object of options (select or box classifications)
 
 *   peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-options.md "https://example.com/schemas/custom#/definitions/Input/properties/options")
-
-### Type de options
-
-l'un des éléments suivants :`object` ou `string` ou `array` ([Détails](frw-definitions-input-properties-options.md))
-
 ### Exemple de options
 
 ```yaml
@@ -683,12 +529,6 @@ Multilingue
 *   Type: `object` ([Translation](frw-definitions-translation.md))
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/Input/properties/nomDocument")
-
-### Type de nomDocument
-
-`object` ([Translation](frw-definitions-translation.md))
 
 ### Valeur par défaut de nomDocument
 
@@ -712,12 +552,6 @@ Indique si le bloc de code utilisé pour générer le contrôle est affiché sou
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-afficherbloccode.md "https://example.com/schemas/custom#/definitions/Input/properties/afficherBlocCode")
-
-### Type de afficherBlocCode
-
-`boolean` ([afficherBlocCode](frw-definitions-input-properties-afficherbloccode.md))
-
 ## validations
 
 
@@ -729,12 +563,6 @@ Indique si le bloc de code utilisé pour générer le contrôle est affiché sou
 *   Type: `object` ([Validation](frw-definitions-input-properties-validation.md))
 
 *   peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-validation.md "https://example.com/schemas/custom#/definitions/Input/properties/validations")
-
-### Type de validations
-
-`object` ([Validation](frw-definitions-input-properties-validation.md))
 
 ### Valeur par défaut de validations
 
@@ -757,12 +585,6 @@ La valeur par défaut est:
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-repeatable.md "https://example.com/schemas/custom#/definitions/Input/properties/repeatable")
-
-### Type de repeatable
-
-`boolean`
-
 ## minimum
 
 
@@ -774,12 +596,6 @@ La valeur par défaut est:
 *   Type: `number`
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-minimum.md "https://example.com/schemas/custom#/definitions/Input/properties/minimum")
-
-### Type de minimum
-
-`number`
 
 ## components
 
@@ -793,12 +609,6 @@ La valeur par défaut est:
 
 *   ne peut être nul
 
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-components.md "https://example.com/schemas/custom#/definitions/Input/properties/components")
-
-### Type de components
-
-an array of merged types ([Détails](frw-definitions-input-properties-components-items.md))
-
 ## disabled
 
 
@@ -810,9 +620,3 @@ an array of merged types ([Détails](frw-definitions-input-properties-components
 *   Type: `boolean`
 
 *   ne peut être nul
-
-*   défini dans: [Schéma sans nom](frw-definitions-input-properties-disabled.md "https://example.com/schemas/custom#/definitions/Input/properties/disabled")
-
-### Type de disabled
-
-`boolean`

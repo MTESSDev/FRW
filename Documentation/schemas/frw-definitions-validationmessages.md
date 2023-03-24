@@ -4,9 +4,9 @@ inconnu
 
 # Propriétés de ValidationMessages
 
-| Propriété        | Type     | Obligatoire | Nullable         | Défini par                                                                                                                                               |
-| :--------------- | :------- | :---------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `^[a-zA-Z0-9]+$` | `object` | Optionnel   | ne peut être nul | [Schéma sans nom](frw-definitions-translation.md "https://example.com/schemas/custom#/definitions/ValidationMessages/patternProperties/^\[a-zA-Z0-9]+$") |
+| Propriété        | Type     | Obligatoire | Nullable         | Défini par                                                                                                                            |
+| :--------------- | :------- | :---------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| `^[a-zA-Z0-9]+$` | `object` | Optionnel   | ne peut être nul | [Fichier formulaire](frw-definitions-translation.md "schemas/form#/definitions/ValidationMessages/patternProperties/^\[a-zA-Z0-9]+$") |
 
 ## Modèle:`^[a-zA-Z0-9]+$`
 

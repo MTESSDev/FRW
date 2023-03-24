@@ -1,3 +1,3 @@
 ## Type de components
 
-an array of merged types ([Détails](frw-definitions-section-properties-components-items.md))
+`object[]` ([Détails](frw-definitions-component.md))

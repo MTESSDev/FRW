@@ -15,10 +15,10 @@ Le générateur vit dans le dépôt principal FRW (`Scripts/Swagger/`), pas dans
 ./Scripts/Swagger/Generer-DocumentationApi.ps1
 ```
 
-Le script compile les tests du PR, extrait le document OpenAPI (test explicite `ExtraireOpenApiPr`) et écrit `FRW-Github/Swagger/readme.md`.
-Options : `-Filtre /api/v1/SIS/` (ne garder que les chemins contenant ce texte), `-Sortie <fichier>`, `-Palier sa` (toutes les routes, diagnostic seulement).
+Le script compile les tests du PR, extrait le document OpenAPI (test explicite `ExtraireOpenApiPr`) et écrit `FRW-Github/Swagger/FRW.API.yaml` (le document OpenAPI) et `FRW-Github/Swagger/readme.md` (le markdown).
+Options : `-Filtre /api/v1/SIS/` (ne garder que les chemins contenant ce texte dans le markdown; le YAML reste complet), `-Sortie <fichier>`, `-SortieYaml <fichier>`, `-Palier sa` (toutes les routes, diagnostic seulement).
 
-Ne pas modifier `readme.md` à la main : il est réécrit à chaque génération. Conformément aux conventions du dépôt, la modification du sous-module
+Ne pas modifier `readme.md` ni `FRW.API.yaml` à la main : ils sont réécrits à chaque génération. Conformément aux conventions du dépôt, la modification du sous-module
 doit se faire dans une branche du même nom que la branche courante de FRW.
 
 ## Points à savoir
@@ -27,4 +27,3 @@ doit se faire dans une branche du même nom que la branche courante de FRW.
   `IActionResult`/`ActionResult` sans type s'affiche « JSON libre » ou « corps non typé » : pour documenter son contrat, il faut le typer dans le code
   (`[FromBody] MonContrat`, `ActionResult<MonRetour>`, `[ProducesResponseType<MonRetour>]`).
 - Certains paramètres de développement sont retirés de la doc (`PARAMETRES_INTERNES` dans `generer-markdown.mjs`, ex. `bypassSecurite`).
-- `FRW.API.yaml` est l'ancien document (OpenAPI 3.0 converti à la main, octobre) : il n'est plus utilisé pour générer `readme.md`.

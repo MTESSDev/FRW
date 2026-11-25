@@ -1,4 +1,4 @@
-openapi: 3.0.4
+openapi: '3.1.1'
 info:
   title: FRW - API
   description: Définition de l'API publique pour intéragir avec FRW.
@@ -6,17 +6,24 @@ info:
     name: MESS - SFPS
   version: v1
 paths:
-  '/api/v1/Conavigation/Creer/{shortInstance}':
-    post:
+  '/api/v1/SIS/structureFormulaire/{typeFormulaire}':
+    get:
       tags:
-        - Conavigation
-      summary: FRW241 - Générer un code de co-navigation
+        - SIS
+      summary: FRW119 - Obtenir la structure JSON complète d'un formulaire.
+      description: 'Retourne la liste des champs du formulaire (nom, type, label, obligatoire, valeurs possibles) ainsi qu''un template StructurePreRemplissage prêt à utiliser comme corps JSON lors de l''appel à FRW111.'
+      operationId: StructureFormulaireObtenir
       parameters:
-        - name: shortInstance
+        - name: typeFormulaire
           in: path
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/System.String'
+        - name: vide
+          in: query
+          schema:
+            default: false
+            $ref: '#/components/schemas/System.Boolean'
         - name: Accept-Language
           in: header
           description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
@@ -28,20 +35,20 @@ paths:
       responses:
         '200':
           description: OK
-        '400':
-          description: Bad Request
           content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
             application/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: Internal Server Error
+                $ref: '#/components/schemas/FRW.TR.Contrats.StructureFormulaireDto'
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not Found
+      security:
+        - ApiKey: [ ]
+        - NoPublicSystemeAutorise: [ ]
+        - ClePartenaire: [ ]
   '/api/v1/Document/Telecharger/{nomFichierProtege}':
     get:
       tags:
@@ -54,23 +61,13 @@ paths:
           description: Nom fichier protégé (provient du contenu du formulaire)
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/System.String'
         - name: bypassSecurite
           in: query
           description: Permet de ne pas valider la sécurité.
           schema:
-            type: boolean
             default: false
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Guid publique de système autorisé
-          schema:
-            type: string
-        - name: X-ApiKey
-          in: header
-          description: Clée API
-          schema:
-            type: string
+            $ref: '#/components/schemas/System.Boolean'
         - name: Accept-Language
           in: header
           description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
@@ -80,126 +77,70 @@ paths:
               - fr-CA
             type: string
       responses:
+        '500':
+          description: Internal Server Error
         '200':
-          description: Succès
+          description: OK
         '400':
-          description: Paramètre manquant ou invalide
+          description: Bad Request
           content:
             text/plain:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
             application/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
             text/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
         '401':
-          description: Accès non autorisé
+          description: Unauthorized
           content:
             text/plain:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
             application/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
             text/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
         '404':
           description: Fichier demandé introuvable
           content:
             text/plain:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
             application/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
             text/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
       security:
-        - {}
-        - {}
-  '/api/v1/Document/Telecharger/{sessionUtilisateur}/{nomFichierProtege}':
-    get:
-      tags:
-        - Document
-      summary: FRW121 - Télécharger une pièce avec session active
-      parameters:
-        - name: sessionUtilisateur
-          in: path
-          description: Session utilisateur (shortGuid) (provient de la barre adresse)
-          required: true
-          schema:
-            type: string
-        - name: nomFichierProtege
-          in: path
-          description: Nom fichier protégé (provient du contenu du formulaire)
-          required: true
-          schema:
-            type: string
-        - name: bypassSecurite
-          in: query
-          description: Permet de ne pas valider la sécurité.
-          schema:
-            type: boolean
-        - name: onglet
-          in: query
-          description: ''
-          schema:
-            type: boolean
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: Succès
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-  '/api/v1/Document/Upload/{shortInstance}':
+        - ApiKey: [ ]
+        - NoPublicSystemeAutorise: [ ]
+  '/api/v1/SIS/CreerFormulaireIndividu/{typeFormulaire}':
     post:
       tags:
-        - Document
-      summary: FRW121 - Téléverser une pièce
+        - SIS
+      summary: FRW111 - Créer un formulaire Web pour un individu.
+      description: Permet de créer un formulaire pour un individu connu par le système autorisé.
       parameters:
-        - name: shortInstance
+        - name: typeFormulaire
           in: path
-          description: ''
+          description: _Exemple:_ `3003`
           required: true
           schema:
-            type: string
+            $ref: '#/components/schemas/System.String'
+        - name: X-NoPublicSystemeAutoriseDeleguant
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: X-IdentifiantUtilisateur
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
         - name: Accept-Language
           in: header
           description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
@@ -208,56 +149,246 @@ paths:
               - en-CA
               - fr-CA
             type: string
+      requestBody:
+        description: 'Le contenu du formulaire (pour pré-remplissage) ex: `{"form": {"champ1": "val1"} }`'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/System.Object'
+            examples:
+              Avec pré-remplissage:
+                summary: Avec pré-remplissage
+                value:
+                  form:
+                    champ1: val1
+              Vide:
+                summary: Vide
+                value: { }
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/System.Object'
+            examples:
+              Avec pré-remplissage:
+                summary: Avec pré-remplissage
+                value:
+                  form:
+                    champ1: val1
+              Vide:
+                summary: Vide
+                value: { }
+        required: true
       responses:
-        '200':
-          description: Succès
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
         '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-  /api/v1/Document/Telecharger:
+          description: Internal Server Error
+          content:
+            application/json: { }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FRW.TR.Contrats.RetourCreerReprendreFormulaireIndividu'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+      security:
+        - ApiKey: [ ]
+        - NoPublicSystemeAutorise: [ ]
+        - ClePartenaire: [ ]
+  /api/v1/SIS/ObtenirFormulairesIndividu:
+    post:
+      tags:
+        - SIS
+      summary: FRW112 - Obtenir la liste des formulaires Web d'un individu
+      description: Permet d'obtenir tous les formulaires d'un individu selon les états passés en paramètres.
+      parameters:
+        - name: X-NoPublicSystemeAutoriseDeleguant
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: X-IdentifiantUtilisateur
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: Accept-Language
+          in: header
+          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
+          schema:
+            enum:
+              - en-CA
+              - fr-CA
+            type: string
+      requestBody:
+        description: Objet de critères de recherche
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: 'null'
+                - $ref: '#/components/schemas/FRW.TR.Contrats.EntrantRechercherFormulairesSIS'
+            examples:
+              Par type de formulaire:
+                summary: Par type de formulaire
+                value:
+                  CodeTypeFormulaire: '3003'
+                  EtatsFormulaireRecherche:
+                    - T
+              Par no de confirmation:
+                summary: Par no de confirmation
+                value:
+                  NoConfirmation: 123456
+              Tous les formulaires:
+                summary: Tous les formulaires
+                value: { }
+          application/*+json:
+            schema:
+              oneOf:
+                - type: 'null'
+                - $ref: '#/components/schemas/FRW.TR.Contrats.EntrantRechercherFormulairesSIS'
+            examples:
+              Par type de formulaire:
+                summary: Par type de formulaire
+                value:
+                  CodeTypeFormulaire: '3003'
+                  EtatsFormulaireRecherche:
+                    - T
+              Par no de confirmation:
+                summary: Par no de confirmation
+                value:
+                  NoConfirmation: 123456
+              Tous les formulaires:
+                summary: Tous les formulaires
+                value: { }
+      responses:
+        '500':
+          description: Internal Server Error
+          content:
+            application/json: { }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IEnumerable<FRW.TR.Contrats.RetourRechercherFormulaires>'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+      security:
+        - ApiKey: [ ]
+        - NoPublicSystemeAutorise: [ ]
+  '/api/v1/SIS/ObtenirIdentifiantSessionFormulaire/{noFormulairePublic}':
+    post:
+      tags:
+        - SIS
+      summary: FRW113 - Obtenir un identifiant de session pour un formulaire
+      description: Permet de reprendre un formulaire pour un utilisateur le demandant
+      parameters:
+        - name: noFormulairePublic
+          in: path
+          description: Identifiant du formulaire pour lequel créer une session
+          required: true
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: X-NoPublicSystemeAutoriseDeleguant
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: X-IdentifiantUtilisateur
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: Accept-Language
+          in: header
+          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
+          schema:
+            enum:
+              - en-CA
+              - fr-CA
+            type: string
+      requestBody:
+        description: Contenu à remplacer dans le formulaire à reprendre (Ne permet que de remplacer un contexte ou un objet perso. ne remplace pas le contenu d'un formulaire.)
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: 'null'
+                - $ref: '#/components/schemas/System.Object'
+          application/*+json:
+            schema:
+              oneOf:
+                - type: 'null'
+                - $ref: '#/components/schemas/System.Object'
+      responses:
+        '500':
+          description: Internal Server Error
+          content:
+            application/json: { }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FRW.TR.Contrats.RetourCreerReprendreFormulaireIndividu'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+      security:
+        - ApiKey: [ ]
+        - NoPublicSystemeAutorise: [ ]
+  '/api/v1/SIS/SupprimerFormulaire/{noFormulairePublic}':
     get:
       tags:
-        - Document
-      summary: FRW121 - Télécharger une pièce jointe
+        - SIS
+      summary: FRW114 - Supprimer un formulaire web
+      description: Permet de supprimer un formulaire demandé
       parameters:
-        - name: nomFichierOriginal
-          in: query
-          description: Nom original du fichier
+        - name: noFormulairePublic
+          in: path
+          description: Identifiant du formulaire à supprimer
+          required: true
           schema:
-            type: string
-        - name: nomFichierInterne
-          in: query
-          description: Nom interne du fichier
+            $ref: '#/components/schemas/System.String'
+        - name: X-NoPublicSystemeAutoriseDeleguant
+          in: header
           schema:
-            type: string
-        - name: checksum
-          in: query
-          description: Checksum du nom interne du fichier
+            $ref: '#/components/schemas/System.String'
+        - name: X-IdentifiantUtilisateur
+          in: header
           schema:
-            type: string
+            $ref: '#/components/schemas/System.String'
         - name: Accept-Language
           in: header
           description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
@@ -267,43 +398,99 @@ paths:
               - fr-CA
             type: string
       responses:
-        '200':
-          description: Succès
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-        '404':
-          description: Not Found
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
         '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
+          description: Internal Server Error
+          content:
+            application/json: { }
+        '200':
+          description: OK
+          content:
+            application/json: { }
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+      security:
+        - ApiKey: [ ]
+        - NoPublicSystemeAutorise: [ ]
+  '/api/v1/SIS/CreerFormulaireRepriseDifferee/{typeFormulaire}':
+    post:
+      tags:
+        - SIS
+      summary: FRW117 - Créer un formulaire pour reprise en différée
+      description: ''
+      parameters:
+        - name: typeFormulaire
+          in: path
+          description: _Exemple:_ `3003`
+          required: true
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: X-NoPublicSystemeAutoriseDeleguant
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: X-IdentifiantUtilisateur
+          in: header
+          schema:
+            $ref: '#/components/schemas/System.String'
+        - name: Accept-Language
+          in: header
+          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
+          schema:
+            enum:
+              - en-CA
+              - fr-CA
+            type: string
+      requestBody:
+        description: Paramètres
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FRW.TR.Contrats.EntrantCreerFormulaireRepriseDifferee'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/FRW.TR.Contrats.EntrantCreerFormulaireRepriseDifferee'
+        required: true
+      responses:
+        '500':
+          description: Internal Server Error
+          content:
+            application/json: { }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nullable<FRW.PR.Extra.Controllers.RetourCreerFormulaireRepriseDifferee>'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+      security:
+        - ApiKey: [ ]
+        - NoPublicSystemeAutorise: [ ]
   '/api/v1/SIS/DeclencherTransmissionPersonnalisee/{noPublicFormulaire}/{idTransmissionPerso}':
     post:
       tags:
         - SIS
-      summary: >-
-        FRW122 - Déclencher une transmission personnalisée via clé de partenaire
-        externe
+      summary: FRW122 - Déclencher une transmission personnalisée via clé de partenaire externe
       parameters:
         - name: noPublicFormulaire
           in: path
@@ -332,1544 +519,362 @@ paths:
               - fr-CA
             type: string
       responses:
-        '200':
-          description: OK
-          content:
-            application/json: {}
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
         '500':
           description: Internal Server Error
           content:
-            application/json: {}
-      security:
-        - ClePartenaire: []
-  '/api/v1/Document/ObtenirPdfConfirmation/{sessionUtilisateur}':
-    get:
-      tags:
-        - Document
-      summary: FRW328 - Récupérer le formulaire produit (PDF)
-      parameters:
-        - name: sessionUtilisateur
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
+            application/json: { }
         '200':
-          description: Succès
-        '202':
-          description: Accepted
-        '204':
-          description: No Content
-        '400':
-          description: Paramètre manquant ou invalide
+          description: OK
           content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '404':
-          description: Not Found
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-  /api/v1/InfosBancaires/ValiderInformationsBancaires:
-    post:
-      tags:
-        - InfosBancaires
-      parameters:
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EntrantValidationBancaire'
-          text/json:
-            schema:
-              $ref: '#/components/schemas/EntrantValidationBancaire'
-          application/*+json:
-            schema:
-              $ref: '#/components/schemas/EntrantValidationBancaire'
-      responses:
-        '200':
-          description: OK
-  /api/Log/Error:
-    post:
-      tags:
-        - Log
-      parameters:
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                url:
-                  type: string
-                message:
-                  type: string
-            encoding:
-              url:
-                style: form
-              message:
-                style: form
-      responses:
-        '200':
-          description: OK
-  /api/Log/Information:
-    post:
-      tags:
-        - Log
-      parameters:
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                url:
-                  type: string
-                message:
-                  type: string
-            encoding:
-              url:
-                style: form
-              message:
-                style: form
-      responses:
-        '200':
-          description: OK
-  '/api/Paiement/ObtenirJetonMoneris/{idSystemeAutorise}/{typeFormulaire}/{version}/{shortInstance}':
-    post:
-      tags:
-        - Paiement
-      summary: FRW341 - Obtenir un jeton pour le paiement
-      parameters:
-        - name: idSystemeAutorise
-          in: path
-          description: Id du système autorisé
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: typeFormulaire
-          in: path
-          description: Type du formulaire
-          required: true
-          schema:
-            type: string
-        - name: version
-          in: path
-          description: Version
-          required: true
-          schema:
-            type: string
-        - name: shortInstance
-          in: path
-          description: ShortInstance
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
+            application/json: { }
         '400':
           description: Bad Request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/v1/Recherche/ObtenirTexteForm/{version}/{shortInstance}':
-    get:
-      tags:
-        - Recherche
-      summary: FRW218 - Obtenir le contenu pour la recherche
-      parameters:
-        - name: version
-          in: path
-          description: Version du formulaire
-          required: true
-          schema:
-            type: string
-        - name: shortInstance
-          in: path
-          description: Numéro public de session (GUID)
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
-          content:
-            text/plain:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Recherche'
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Recherche'
-            text/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Recherche'
-  '/api/RIR/RechercherAdresse/{codePostal}/{noCivique}':
-    get:
-      tags:
-        - RIR
-      summary: FRW215 - Rechercher et obtenir une adresse postale normalisée
-      parameters:
-        - name: codePostal
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: string
-        - name: noCivique
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
-          content:
-            text/plain:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Adresse'
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Adresse'
-            text/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Adresse'
-  '/api/RIR/RechercherAdresseParCodePostal/{codePostal}':
-    get:
-      tags:
-        - RIR
-      summary: >-
-        FRW215 - Rechercher et obtenir une adresse postale normalisée par code
-        postal
-      parameters:
-        - name: codePostal
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
-          content:
-            text/plain:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Adresse'
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Adresse'
-            text/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Adresse'
-  '/api/v1/SIS/CreerFormulaireIndividu/{typeFormulaire}':
-    post:
-      tags:
-        - SIS
-      summary: FRW111 - Créer un formulaire Web pour un individu.
-      description: >-
-        Permet de créer un formulaire pour un individu connu par le système
-        autorisé.
-      parameters:
-        - name: typeFormulaire
-          in: path
-          description: '_Exemple:_ `3003`'
-          required: true
-          schema:
-            type: string
-        - name: X-ApiKey
-          in: header
-          description: Clé Api
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Numéro public du système autorisé
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutoriseDeleguant
-          in: header
-          description: >-
-            Numéro public du système autorisé qui a délégué le contrôle sur son
-            formulaire
-          schema:
-            type: string
-        - name: X-IdentifiantUtilisateur
-          in: header
-          description: Identifiant de l'utilisateur
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        description: >-
-          Le contenu du formulaire (pour pré-remplissage) ex: `{"form":
-          {"champ1": "val1"} }`
-        content:
-          application/json:
-            schema: {}
-      responses:
-        '200':
-          description: Succès
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/RetourCreerReprendreFormulaireIndividu'
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-      security:
-        - {}
-        - {}
-  /api/v1/SIS/ObtenirFormulairesIndividu:
-    post:
-      tags:
-        - SIS
-      summary: FRW112 - Obtenir la liste des formulaires Web d'un individu
-      description: >-
-        Permet d'obtenir tous les formulaires d'un individu selon les états
-        passés en paramètres.
-      parameters:
-        - name: X-ApiKey
-          in: header
-          description: Clé Api
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Numéro public du système autorisé
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutoriseDeleguant
-          in: header
-          description: >-
-            Numéro public du système autorisé qui a délégué le contrôle sur son
-            formulaire
-          schema:
-            type: string
-        - name: X-IdentifiantUtilisateur
-          in: header
-          description: Identifiant de l'utilisateur
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        description: Objet de critères de recherche
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EntrantRechercherFormulairesSIS'
-      responses:
-        '200':
-          description: Succès
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/RetourRechercherFormulaires'
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-      security:
-        - {}
-        - {}
-  '/api/v1/SIS/ObtenirIdentifiantSessionFormulaire/{noFormulairePublic}':
-    post:
-      tags:
-        - SIS
-      summary: FRW113 - Obtenir un identifiant de session pour un formulaire
-      description: Permet de reprendre un formulaire pour un utilisateur le demandant
-      parameters:
-        - name: noFormulairePublic
-          in: path
-          description: Identifiant du formulaire pour lequel créer une session
-          required: true
-          schema:
-            type: string
-        - name: X-ApiKey
-          in: header
-          description: Clé Api
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Numéro public du système autorisé
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutoriseDeleguant
-          in: header
-          description: >-
-            Numéro public du système autorisé qui a délégué le contrôle sur son
-            formulaire
-          schema:
-            type: string
-        - name: X-IdentifiantUtilisateur
-          in: header
-          description: Identifiant de l'utilisateur
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        description: >-
-          Contenu à remplacer dans le formulaire à reprendre (Ne permet que de
-          remplacer un contexte ou un objet perso. ne remplace pas le contenu
-          d'un formulaire.)
-        content:
-          application/json:
-            schema: {}
-      responses:
-        '200':
-          description: Succès
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/RetourCreerReprendreFormulaireIndividu'
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-      security:
-        - {}
-        - {}
-  '/api/v1/SIS/SupprimerFormulaire/{noFormulairePublic}':
-    get:
-      tags:
-        - SIS
-      summary: FRW114 - Supprimer un formulaire web
-      description: Permet de supprimer un formulaire demandé
-      parameters:
-        - name: noFormulairePublic
-          in: path
-          description: Identifiant du formulaire à supprimer
-          required: true
-          schema:
-            type: string
-        - name: X-ApiKey
-          in: header
-          description: Clé Api
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Numéro public du système autorisé
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutoriseDeleguant
-          in: header
-          description: >-
-            Numéro public du système autorisé qui a délégué le contrôle sur son
-            formulaire
-          schema:
-            type: string
-        - name: X-IdentifiantUtilisateur
-          in: header
-          description: Identifiant de l'utilisateur
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: Succès
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-      security:
-        - {}
-        - {}
-  '/api/v1/SIS/CreerFormulaireRepriseDifferee/{typeFormulaire}':
-    post:
-      tags:
-        - SIS
-      summary: FRW117 - Créer un formulaire pour reprise en différée
-      description: ''
-      parameters:
-        - name: typeFormulaire
-          in: path
-          description: '_Exemple:_ `3003`'
-          required: true
-          schema:
-            type: string
-        - name: X-ApiKey
-          in: header
-          description: Clé Api
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Numéro public du système autorisé
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutoriseDeleguant
-          in: header
-          description: >-
-            Numéro public du système autorisé qui a délégué le contrôle sur son
-            formulaire
-          schema:
-            type: string
-        - name: X-IdentifiantUtilisateur
-          in: header
-          description: Identifiant de l'utilisateur
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        description: Paramètres
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EntrantCreerFormulaireRepriseDifferee'
-      responses:
-        '200':
-          description: Succès
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/RetourCreerFormulaireRepriseDifferee'
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-      security:
-        - {}
-        - {}
-  '/api/v1/SIS/ObtenirSchema/{type}':
-    get:
-      tags:
-        - SIS
-      summary: Obtenir un schema
-      parameters:
-        - name: type
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: string
-        - name: X-ApiKey
-          in: header
-          description: Clé Api
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Numéro public du système autorisé
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutoriseDeleguant
-          in: header
-          description: >-
-            Numéro public du système autorisé qui a délégué le contrôle sur son
-            formulaire
-          schema:
-            type: string
-        - name: X-IdentifiantUtilisateur
-          in: header
-          description: Identifiant de l'utilisateur
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: Succès
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-  /api/v1/SIS/DeployerSysteme:
-    post:
-      tags:
-        - SIS
-      summary: FRW166 - Déployer un système au complet
-      parameters:
-        - name: X-ApiKey
-          in: header
-          description: Clé Api
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutorise
-          in: header
-          description: Numéro public du système autorisé
-          schema:
-            type: string
-        - name: X-NoPublicSystemeAutoriseDeleguant
-          in: header
-          description: >-
-            Numéro public du système autorisé qui a délégué le contrôle sur son
-            formulaire
-          schema:
-            type: string
-        - name: X-IdentifiantUtilisateur
-          in: header
-          description: Identifiant de l'utilisateur
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EntrantDeployerSysteme'
-      responses:
-        '200':
-          description: Succès
-        '400':
-          description: Paramètre manquant ou invalide
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Accès non autorisé
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '500':
-          description: 'Paramètre manquant, invalide ou erreur interne du serveur'
-      security:
-        - {}
-        - {}
-  '/api/Soumettre/CreerCookie/{nsForm}':
-    post:
-      tags:
-        - Soumettre
-      summary: Créer un cookie de test
-      parameters:
-        - name: nsForm
-          in: path
-          description: Id formulaire
-          required: true
-          schema:
-            type: integer
-            format: int64
-        - name: idParticipant
-          in: query
-          description: Id participant du workflow
-          schema:
-            type: integer
-            format: int64
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/Soumettre/Transmission/{shortInstance}':
-    post:
-      tags:
-        - Soumettre
-      summary: FRW311 - Gérer la soumission d'un formulaire dynamique
-      parameters:
-        - name: shortInstance
-          in: path
-          description: Id publique raccourcie de la session utilisateur
-          required: true
-          schema:
-            type: string
-        - name: version
-          in: query
-          description: La version du fichier de config à utiliser
-          schema:
-            type: string
-        - name: testerTransmission
-          in: query
-          description: >-
-            Permet de bypasser les validations et retourner le résultat de la
-            configuration de transmission
-          schema:
-            type: boolean
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: string
-              format: json
-        required: true
-      responses:
-        '200':
-          description: OK
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/Soumettre/MiseAJour/{idSystemeAutorise}/{typeFormulaire}/{version}/{shortInstance}':
-    post:
-      tags:
-        - Soumettre
-      summary: >-
-        Gérer la mise à jour de l'entrée dans la table des formulaires aux
-        changements de section et au clic "Enregistrer"
-      parameters:
-        - name: idSystemeAutorise
-          in: path
-          description: 'ex: 1'
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: typeFormulaire
-          in: path
-          description: 'ex: 3003'
-          required: true
-          schema:
-            type: string
-        - name: version
-          in: path
-          description: 'ex: 0'
-          required: true
-          schema:
-            type: string
-        - name: shortInstance
-          in: path
-          description: 'ex: i3-AbG0-5UeQwX2MYv5E6w'
-          required: true
-          schema:
-            type: string
-        - name: estActionUtilisateur
-          in: query
-          description: ''
-          schema:
-            type: boolean
-        - name: estMiseAJourExpiration
-          in: query
-          description: ''
-          schema:
-            type: boolean
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: string
-              format: json
-        required: true
-      responses:
-        '200':
-          description: OK
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/Soumettre/ObtenirChampsObsoletes/{idSystemeAutorise}/{typeFormulaire}/{version}/{shortInstance}':
-    post:
-      tags:
-        - Soumettre
-      summary: >-
-        Gérer la mise à jour de l'entrée dans la table des formulaires aux
-        changements de section et au clic "Enregistrer"
-      parameters:
-        - name: idSystemeAutorise
-          in: path
-          description: 'ex: 1'
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: typeFormulaire
-          in: path
-          description: 'ex: 3003'
-          required: true
-          schema:
-            type: string
-        - name: version
-          in: path
-          description: 'ex: 0'
-          required: true
-          schema:
-            type: string
-        - name: shortInstance
-          in: path
-          description: Id de session
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: string
-              format: json
-        required: true
-      responses:
-        '200':
-          description: OK
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/Soumettre/Verifier/{shortInstance}':
-    post:
-      tags:
-        - Soumettre
-      summary: >-
-        Gérer la mise à jour de l'entrée dans la table des formulaires aux
-        changements de section et au clic "Enregistrer"
-      parameters:
-        - name: shortInstance
-          in: path
-          description: 'ex: i3-AbG0-5UeQwX2MYv5E6w'
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/Soumettre/DeconnecterSessionUtilisateur/{shortInstance}':
-    post:
-      tags:
-        - Soumettre
-      summary: Deconnecter la session de l'utilisateur si celle-ci est expirer
-      parameters:
-        - name: shortInstance
-          in: path
-          description: 'ex: i3-AbG0-5UeQwX2MYv5E6w'
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        description: ''
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EntrantDeconnexion'
-          text/json:
-            schema:
-              $ref: '#/components/schemas/EntrantDeconnexion'
-          application/*+json:
-            schema:
-              $ref: '#/components/schemas/EntrantDeconnexion'
-      responses:
-        '200':
-          description: OK
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/Soumettre/Signer/{shortInstance}':
-    post:
-      tags:
-        - Soumettre
-      summary: 'FRW21C : Création d''une signature numérique pour un participant'
-      parameters:
-        - name: shortInstance
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      requestBody:
-        description: ''
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/EntrantSignerPR'
-          text/json:
-            schema:
-              $ref: '#/components/schemas/EntrantSignerPR'
-          application/*+json:
-            schema:
-              $ref: '#/components/schemas/EntrantSignerPR'
-      responses:
-        '200':
-          description: OK
-          content:
-            text/plain:
-              schema:
-                type: string
-            application/json:
-              schema:
-                type: string
-            text/json:
-              schema:
-                type: string
-        '400':
-          description: Bad Request
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/Textes/Obtenir/{langue}/{systemeAutorise}/{typeFormulaire}/{version}':
-    get:
-      tags:
-        - Textes
-      parameters:
-        - name: langue
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: systemeAutorise
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: typeFormulaire
-          in: path
-          required: true
-          schema:
-            type: string
-        - name: version
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
-  '/api/v1/Workflow/ObtenirSommaireWorkflow/{shortInstance}':
-    get:
-      tags:
-        - Workflow
-      summary: FRW354 - Obtenir le sommaire d'un workflow
-      parameters:
-        - name: shortInstance
-          in: path
-          description: ShortInstance
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
-        '400':
-          description: Bad Request
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
         '401':
           description: Unauthorized
           content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
             application/json:
               schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-  '/api/v1/Workflow/ModifierFormulaire/{idSystemeAutorise}/{typeFormulaire}/{version}/{shortInstance}':
-    post:
-      tags:
-        - Workflow
-      summary: FRW356 - Modifier le formulaire en cours de workflow
-      parameters:
-        - name: idSystemeAutorise
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: typeFormulaire
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: string
-        - name: version
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: integer
-            format: int32
-        - name: shortInstance
-          in: path
-          description: ''
-          required: true
-          schema:
-            type: string
-        - name: Accept-Language
-          in: header
-          description: Spécifie la langue préférée pour les réponses (en-CA ou fr-CA)
-          schema:
-            enum:
-              - en-CA
-              - fr-CA
-            type: string
-      responses:
-        '200':
-          description: OK
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+        '403':
+          description: Forbidden
           content:
-            text/plain:
-              schema:
-                type: string
             application/json:
               schema:
-                type: string
-            text/json:
-              schema:
-                type: string
-        '400':
-          description: Bad Request
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-        '401':
-          description: Unauthorized
-          content:
-            text/plain:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
-            text/json:
-              schema:
-                $ref: '#/components/schemas/ProblemDetails'
+                $ref: '#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails'
+      security:
+        - ClePartenaire: [ ]
 components:
   schemas:
-    Adresse:
+    'Dictionary<System.String, System.Object>':
+      type: object
+    'Dictionary<System.String, System.String>':
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/System.String'
+    FRW.PR.Extra.Controllers.EntrantDeployerSysteme:
+      type: object
+      properties:
+        zip:
+          $ref: '#/components/schemas/System.Byte[]'
+    FRW.PR.Extra.Fonctionnalite.CodeSecurite.Generer.EntrantGenererCodeSecuritePR:
+      type: object
+      properties:
+        courriel:
+          $ref: '#/components/schemas/System.String'
+        typeCodeValidation:
+          $ref: '#/components/schemas/System.String'
+    FRW.PR.Extra.Fonctionnalite.CodeSecurite.Valider.EntrantValiderCodeSecuritePR:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/System.String'
+        typeCodeValidation:
+          $ref: '#/components/schemas/System.String'
+        hash:
+          $ref: '#/components/schemas/System.String'
+    FRW.PR.Extra.Models.EntrantDeconnexion:
+      type: object
+      properties:
+        expiration:
+          $ref: '#/components/schemas/System.Int64'
+    FRW.PR.Extra.Models.EntrantSignerPR:
+      type: object
+      properties:
+        nomComplet:
+          $ref: '#/components/schemas/System.String'
+        courriel:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        initiales:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        nbCaracteresInitiales:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Nullable<System.Int32>'
+        idChamp:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        hashCodeSecurite:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+    FRW.PR.Extra.Recherche:
+      type: object
+      properties:
+        c:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        t:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        r:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        h:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+    FRW.TR.Contrats.Adresse:
       type: object
       properties:
         rue:
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/System.String'
         municipalite:
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/System.String'
         municipaliteNomLong:
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/System.String'
         codePostal:
-          type: string
-          nullable: true
-      additionalProperties: false
-    EntrantCreerFormulaireRepriseDifferee:
+          $ref: '#/components/schemas/System.String'
+    FRW.TR.Contrats.ChampFormulaireDto:
+      type: object
+      properties:
+        nom:
+          $ref: '#/components/schemas/System.String'
+        type:
+          $ref: '#/components/schemas/System.String'
+        label:
+          $ref: '#/components/schemas/System.Object'
+        obligatoire:
+          $ref: '#/components/schemas/System.Boolean'
+        groupe:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        repetable:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Nullable<System.Boolean>'
+        maxOccurrences:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Nullable<System.Int32>'
+        nomDomaine:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        valeursPossibles:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/IDictionary<System.String, System.Object>'
+    FRW.TR.Contrats.EntrantCreerFormulaireRepriseDifferee:
       required:
-        - dateFin
         - motDePasse
+        - dateFin
       type: object
       properties:
         jsonData:
           description: Contenu du formulaire
-          nullable: true
+          $ref: '#/components/schemas/System.Object'
         motDePasse:
-          minLength: 1
-          type: string
           description: Mot de passe de la reprise
+          $ref: '#/components/schemas/System.String'
         dateFin:
-          type: string
-          description: Date d'expiration de la session
-          format: date-time
-      additionalProperties: false
+          oneOf:
+            - type: 'null'
+            - description: Date d'expiration de la session
+              $ref: '#/components/schemas/Nullable<System.DateTime>'
       description: Paramètres de FRW117 - Créer un formulaire pour reprise en différée
-    EntrantDeconnexion:
-      type: object
-      properties:
-        expiration:
-          type: integer
-          format: int64
-      additionalProperties: false
-    EntrantDeployerSysteme:
-      type: object
-      properties:
-        zip:
-          type: string
-          format: byte
-          nullable: true
-      additionalProperties: false
-    EntrantRechercherFormulairesSIS:
+    FRW.TR.Contrats.EntrantRechercherFormulairesSIS:
       type: object
       properties:
         etatsFormulaireRecherche:
-          type: array
-          items:
-            type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/List<System.String>'
         codeTypeFormulaire:
-          type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
         noConfirmation:
-          type: integer
-          format: int32
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Nullable<System.Int32>'
         noPublicFormulaire:
-          type: string
-          nullable: true
-      additionalProperties: false
-    EntrantSignerPR:
-      type: object
-      properties:
-        nomComplet:
-          type: string
-          nullable: true
-        courriel:
-          type: string
-          nullable: true
-        initiales:
-          type: string
-          nullable: true
-        nbCaracteresInitiales:
-          type: integer
-          format: int32
-          nullable: true
-        idChamp:
-          type: string
-          nullable: true
-      additionalProperties: false
-    EntrantValidationBancaire:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+    FRW.TR.Contrats.EntrantValidationBancaire:
       type: object
       properties:
         succursale:
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/System.String'
         institutionFinanciere:
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/System.String'
         compte:
-          type: string
-          nullable: true
-      additionalProperties: false
-    ProblemDetails:
-      type: object
-      properties:
-        type:
-          type: string
-          nullable: true
-        title:
-          type: string
-          nullable: true
-        status:
-          type: integer
-          format: int32
-          nullable: true
-        detail:
-          type: string
-          nullable: true
-        instance:
-          type: string
-          nullable: true
-      additionalProperties: {}
-    Recherche:
-      type: object
-      properties:
-        c:
-          type: string
-          nullable: true
-        t:
-          type: string
-          nullable: true
-        r:
-          type: string
-          nullable: true
-        h:
-          type: string
-          nullable: true
-      additionalProperties: false
-    RetourCreerFormulaireRepriseDifferee:
-      type: object
-      properties:
-        noPublicForm:
-          type: string
-          description: Numéro publique de formulaire
-          nullable: true
-        noPublicSession:
-          type: string
-          description: Numéro publique de session
-          nullable: true
-        noTransactionChiffre:
-          type: string
-          description: Numéro de reprise de formulaire
-          nullable: true
-      additionalProperties: false
-      description: Retour de FRW117 - Créer un formulaire pour reprise en différée
-    RetourCreerReprendreFormulaireIndividu:
+          $ref: '#/components/schemas/System.String'
+    FRW.TR.Contrats.RetourCreerReprendreFormulaireIndividu:
       type: object
       properties:
         noPublicSession:
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/System.String'
         noPublicForm:
-          type: string
-          nullable: true
+          $ref: '#/components/schemas/System.String'
         noTransactionChiffre:
-          type: string
-          nullable: true
-      additionalProperties: false
-    RetourRechercherFormulaires:
+          $ref: '#/components/schemas/System.String'
+    FRW.TR.Contrats.RetourRechercherFormulaires:
       type: object
       properties:
         typeFormulaire:
-          type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
         noPublicForm:
-          type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
         identifiantUtilisateur:
-          type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
         titreFrancais:
-          type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
         titreAnglais:
-          type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
         dateCreation:
-          type: string
-          format: date-time
+          $ref: '#/components/schemas/System.DateTime'
         dernierEtat:
-          type: string
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
         dateDernierEtat:
-          type: string
-          format: date-time
+          $ref: '#/components/schemas/System.DateTime'
         dateEpuration:
-          type: string
-          format: date-time
+          $ref: '#/components/schemas/System.DateTime'
         numeroConfirmation:
-          type: integer
-          format: int32
-          nullable: true
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Nullable<System.Int32>'
         informationsSupplementaires:
-          type: object
-          additionalProperties:
-            type: string
-          nullable: true
-      additionalProperties: false
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Dictionary<System.String, System.String>'
+    FRW.TR.Contrats.StructureFormulaireDto:
+      type: object
+      properties:
+        typeFormulaire:
+          $ref: '#/components/schemas/System.String'
+        structurePreRemplissage:
+          $ref: '#/components/schemas/Dictionary<System.String, System.Object>'
+        champs:
+          $ref: '#/components/schemas/List<FRW.TR.Contrats.ChampFormulaireDto>'
+    'IDictionary<System.String, System.Object>':
+      type: object
+    IEnumerable<FRW.TR.Contrats.RetourRechercherFormulaires>:
+      type: array
+      items:
+        $ref: '#/components/schemas/FRW.TR.Contrats.RetourRechercherFormulaires'
+    List<FRW.PR.Extra.Recherche>:
+      type: array
+      items:
+        $ref: '#/components/schemas/FRW.PR.Extra.Recherche'
+    List<FRW.TR.Contrats.Adresse>:
+      type: array
+      items:
+        $ref: '#/components/schemas/FRW.TR.Contrats.Adresse'
+    List<FRW.TR.Contrats.ChampFormulaireDto>:
+      type: array
+      items:
+        $ref: '#/components/schemas/FRW.TR.Contrats.ChampFormulaireDto'
+    List<System.String>:
+      type: array
+      items:
+        $ref: '#/components/schemas/System.String'
+    Microsoft.AspNetCore.Mvc.ProblemDetails:
+      type: object
+      properties:
+        type:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        title:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        status:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/Nullable<System.Int32>'
+        detail:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        instance:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+    Nullable<FRW.PR.Extra.Controllers.RetourCreerFormulaireRepriseDifferee>:
+      type: object
+      properties:
+        noPublicForm:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        noPublicSession:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+        noTransactionChiffre:
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/System.String'
+    Nullable<System.Boolean>:
+      type: boolean
+    Nullable<System.DateTime>:
+      type: string
+      format: date-time
+    Nullable<System.Int32>:
+      pattern: '^-?(?:0|[1-9]\d*)$'
+      type:
+        - integer
+        - string
+      format: int32
+    Nullable<System.Int64>:
+      pattern: '^-?(?:0|[1-9]\d*)$'
+      type:
+        - integer
+        - string
+      format: int64
+    System.Boolean:
+      type: boolean
+    'System.Byte[]':
+      type: string
+      format: byte
+    System.DateTime:
+      type: string
+      format: date-time
+    System.Guid:
+      type: string
+      format: uuid
+    System.Int32:
+      pattern: '^-?(?:0|[1-9]\d*)$'
+      type:
+        - integer
+        - string
+      format: int32
+    System.Int64:
+      pattern: '^-?(?:0|[1-9]\d*)$'
+      type:
+        - integer
+        - string
+      format: int64
+    System.Object: { }
+    System.String:
+      type: string
   securitySchemes:
     ApiKey:
       type: apiKey
@@ -1881,7 +886,13 @@ components:
       description: Numéro public du système autorisé
       name: X-NoPublicSystemeAutorise
       in: header
+    ClePartenaire:
+      type: apiKey
+      description: Clé d'authentification du partenaire externe
+      name: X-ClePartenaire
+      in: header
 tags:
+  - name: CodeSecurite
   - name: Conavigation
   - name: Document
   - name: InfosBancaires
@@ -1889,6 +900,8 @@ tags:
   - name: Paiement
   - name: Recherche
   - name: RIR
+  - name: Sante
+  - name: Services
   - name: SIS
   - name: Soumettre
   - name: Textes
